@@ -1,0 +1,166 @@
+
+{% extends 'base.html' %}
+{% block title %}PLAYER REGISTRATION{% endblock %}
+
+{% block content %}
+  
+{% load static %}
+    <main class="signup-page">
+        <section class="signup-card">
+
+            <div class="signup-heading">
+                <p class="eyebrow">{% if is_edit %}
+                                        VYUH ESPORTS PLAYER UPDATE
+                                    {% else %}
+                                        VYUH ESPORTS PLAYER REGISTRATION
+                                    {% endif %}
+                </p>
+                <h1>{% if is_edit %}
+                        EDIT <span>PLAYER</span>
+                    {% else %}
+                        PLAYER <span>REGISTRATION</span>
+                    {% endif %}</h1>
+                <p class="subtitle">
+                    {% if is_edit %}
+                        Update the registered player's information.
+                    {% else %}
+                        Create the player profile for Vyuh Esports.
+                    {% endif %}
+                </p>
+            </div>
+
+            <form method="POST"
+                  action=""
+                  enctype="multipart/form-data"
+                  class="signup-form">
+
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username"
+                               maxlength="100" value="{{ form.username.value|default_if_none:'' }}" placeholder="Enter your username"
+                               autocomplete="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email"
+                               value="{{ form.email.value|default_if_none:'' }}" placeholder="you@example.com"
+                               autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age"
+                               min="1" value="{{ form.age.value|default_if_none:'' }}" placeholder="Enter your age" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country"
+                               maxlength="100" value="{{ form.country.value|default_if_none:'' }}" placeholder="Enter your country"
+                               autocomplete="country-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_number">Contact Number</label>
+                        <input type="tel" id="contact_number"
+                               name="contact_number" maxlength="15"
+                               value="{{ form.contact_number.value|default_if_none:'' }}" placeholder="Enter contact number"
+                               autocomplete="tel" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="townhall">Town Hall Level</label>
+
+                        <select id="townhall" name="townhall" required>
+                            <option value="{{ form.townhall.value|default_if_none:'' }}" disabled selected>
+                                Select Town Hall
+                            </option>
+
+                            {% for level in "123456789012345678" %}
+                                <option value="{{ forloop.counter }}">
+                                    {{ forloop.counter }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group file-group">
+                        <label for="image">Profile Image</label>
+                        {% if is_edit and player.image %}
+                            <div class="current-image">
+                                <label>Current Player Image</label>
+                                <img
+                                    src="{{ player.image.url }}"
+                                    alt="{{ player.username }}"
+                                    style="width: 150px; height: 150px; object-fit: cover;"
+                                >
+                            </div>
+                        {% endif %}
+                        {% if is_edit %}
+                            <input type="file" id="image" name="image"
+                                value="{{ form.image.url|default_if_none:'' }}" accept="image/*">
+                            <small>Upload your player profile image.</small>
+                        {% else %}
+                            <input type="file" id="image" name="image"
+                                value="{{ form.image.url|default_if_none:'' }}" accept="image/*" required>
+                            <small>Upload your player profile image.</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group file-group">
+                        <label for="sign">Signature Image</label>
+                        {% if is_edit and player.image %}
+                            <div class="current-image">
+                                <label>Current Player Image</label>
+                                <img
+                                    src="{{ player.sign.url }}"
+                                    alt="Sign"
+                                    style="width: 150px; height: 150px; object-fit: cover;"
+                                >
+                            </div>
+                        {% endif %}
+                        {% if is_edit %}
+                            <input type="file" id="sign" name="sign"
+                                value="{{ form.sign.url|default_if_none:'' }}" accept="image/*">
+                            <small>Upload your signature image.</small>
+                        {% else %}
+                            <input type="file" id="sign" name="sign"
+                               value="{{ form.sign.url|default_if_none:'' }}" accept="image/*" required>
+                            <small>Upload your signature image.</small>
+                        {% endif %}
+                        <!-- <input type="file" id="sign" name="sign"
+                               value="{{ form.sign.url|default_if_none:'' }}" accept="image/*" required>
+                        <small>Upload your signature image.</small> -->
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password"
+                               value="{{ form.password.value|default_if_none:'' }}" placeholder="Create a strong password"
+                               autocomplete="new-password" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="signup-button">
+                    {% if is_edit %}
+                        UPDATE PLAYER
+                    {% else %}
+                        REGISTER PLAYER
+                    {% endif %} <span>↗</span>
+                </button>
+
+                <!-- <p class="login-prompt">
+                    Already registered?
+                    <a href="{% url 'login' %}">Login here</a>
+                </p> -->
+
+            </form>
+        </section>
+    </main>
+{% endblock %}

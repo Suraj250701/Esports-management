@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Vyuh Esports | Compete Together{% endblock %}
+{% block content %}
+<main class="home-page">
+  <div class="home-wrap">
+    <section class="home-hero" aria-labelledby="home-title">
+      <p class="home-eyebrow">VYUH ESPORTS / CLASH OF CLANS COMMUNITY</p>
+      <h1 id="home-title">BUILD YOUR CLAN.<br><span>CLAIM YOUR PLACE.</span></h1>
+      <p class="home-intro">A community-driven esports hub for competitive tournaments, skilled players, and smarter strategy. Find your next challenge and compete with purpose.</p>
+      <div class="home-actions">
+        <a class="login-link home-primary-action" href="{% url 'tour' %}">EXPLORE TOURNAMENTS <span aria-hidden="true">↗</span></a>
+        <a class="home-secondary-action" href="{% url 'players' %}">MEET THE PLAYERS</a>
+      </div>
+      <p class="home-caption">PLAY SMART. STAND TOGETHER.</p>
+    </section>
+
+    <section class="home-highlights" aria-labelledby="home-highlights-title">
+      <header class="home-section-heading">
+        <p class="home-eyebrow">STEP INTO THE ARENA</p>
+        <h2 id="home-highlights-title">FIND YOUR <span>NEXT MOVE</span></h2>
+        <p>Follow the competition, discover the roster, and connect with the community.</p>
+      </header>
+
+      <div class="home-feature-grid">
+        <article class="home-feature-card">
+          <span class="home-card-number">01 / COMPETE</span>
+          <h3>Upcoming tournaments</h3>
+          <p>Check event formats, Town Hall requirements, prize pools, and registration details before your next match.</p>
+          <a href="{% url 'tour' %}">VIEW TOURNAMENTS <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="home-feature-card">
+          <span class="home-card-number">02 / ROSTER</span>
+          <h3>Meet the players</h3>
+          <p>Get to know the competitors representing the Vyuh Esports community and the places they call home.</p>
+          <a href="{% url 'players' %}">EXPLORE THE ROSTER <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="home-feature-card">
+          <span class="home-card-number">03 / COMMUNITY</span>
+          <h3>Grow together</h3>
+          <p>Join the conversation, keep up with community announcements, and share your passion for the game.</p>
+          <a href="https://discord.gg/X455axgA35" target="_blank" rel="noreferrer">JOIN OUR DISCORD <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

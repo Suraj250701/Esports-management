@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}ADMIN DASHBOARD | VYUH ESPORTS{% endblock %}
+
+{% block content %}
+<main class="admin-page">
+  <div class="admin-wrap">
+    <header class="admin-heading">
+      <p class="admin-eyebrow">VYUH ESPORTS · CONTROL CENTER</p>
+      <h1>ADMIN <span>DASHBOARD</span></h1>
+      <p>Manage player registrations and keep up with the Vyuh Esports community from one place.</p>
+    </header>
+
+    <section aria-labelledby="admin-actions-title">
+      <h2 class="admin-section-title" id="admin-actions-title">Quick actions</h2>
+      <div class="admin-actions">
+        <article class="admin-action">
+          <h3>Register a player</h3>
+          <p>Create a new player profile and add them to the Vyuh Esports roster.</p>
+          <a class="admin-button" href="{% url 'signup' %}">Register player <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="admin-action">
+          <h3>View Or Update Players</h3>
+          <p>Browse the public roster and review the player profiles currently listed.</p>
+          <a class="admin-button" href="{% url 'players' %}">View/Update Player<span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="admin-action">
+          <h3>Tournament Management</h3>
+          <p>Manage All Your Tournaments Here</p>
+          <div class="admin-button-row">
+            <a class="admin-button" href="{% url 'tour' %}">View/Edit Tournament <span aria-hidden="true">↗</span></a>
+            <a class="admin-button" href="{% url 'add_tour' %}">Add Tournament <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="admin-action">
+          <h3>Django administration</h3>
+          <p>Open the site administration area to manage records and configured models.</p>
+          <a class="admin-button" href="/admin/">Open administration <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="admin-note"><strong>Admin access:</strong> Site management tools are available to authorized administrators.</p>
+    </section>
+  </div>
+</main>
+{% endblock %}

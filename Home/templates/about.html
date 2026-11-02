@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}About Vyuh Esports{% endblock %}
+{% block content %}
+<main class="about-page">
+  <div class="about-wrap">
+    <header class="about-hero">
+      <p class="home-eyebrow">VYUH ESPORTS / OUR STORY</p>
+      <h1>BUILT FOR THE <span>COMPETITIVE SPIRIT</span></h1>
+      <p>Vyuh Esports brings players together through strategy, friendly competition, and a shared love of Clash of Clans.</p>
+    </header>
+
+    <section class="about-intro-card" aria-labelledby="about-intro-title">
+      <p class="home-card-number">OUR PURPOSE</p>
+      <h2 id="about-intro-title">A place to compete, learn, and belong.</h2>
+      <p>We create opportunities for players to test their skills, take part in organized community tournaments, and celebrate the people behind every attack and defense. Whether you are here to compete or support your clan, there is room to be part of the journey.</p>
+    </section>
+
+    <section class="about-pillars" aria-labelledby="about-pillars-title">
+      <header class="home-section-heading">
+        <p class="home-eyebrow">WHAT DRIVES US</p>
+        <h2 id="about-pillars-title">OUR <span>FOUNDATION</span></h2>
+      </header>
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-card-mark">01</span>
+          <h3>Competition</h3>
+          <p>We make space for focused matches, clear tournament details, and players to show what they can do.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-card-mark">02</span>
+          <h3>Community</h3>
+          <p>We value teamwork, respect, and the connections that make every competition more meaningful.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-card-mark">03</span>
+          <h3>Growth</h3>
+          <p>Every battle is a chance to learn, refine a strategy, and come back stronger for the next one.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-cta" aria-label="Explore Vyuh Esports">
+      <div>
+        <p class="home-eyebrow">YOUR NEXT MATCH STARTS HERE</p>
+        <h2>READY TO ENTER THE ARENA?</h2>
+      </div>
+      <div class="home-actions">
+        <a class="login-link" href="{% url 'tour' %}">VIEW TOURNAMENTS <span aria-hidden="true">↗</span></a>
+        <a class="home-secondary-action" href="{% url 'players' %}">MEET THE PLAYERS</a>
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

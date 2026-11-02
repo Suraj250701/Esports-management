@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}EDIT TOURNAMENT{% else %}ADD TOURNAMENT{% endif %} | VYUH ESPORTS{% endblock %}
+
+{% block content %}
+<main class="tournament-form-page">
+  <div class="tournament-form-wrap">
+    <header class="tournament-form-heading">
+      <p class="tournament-form-eyebrow">VYUH ESPORTS · EVENT MANAGEMENT</p>
+      <h1>{% if is_edit %}EDIT <span>TOURNAMENT</span>{% else %}ADD A <span>TOURNAMENT</span>{% endif %}</h1>
+      <p>Set up the event details players need to join the competition.</p>
+    </header>
+
+    <section class="tournament-form-card" aria-labelledby="tournament-form-title">
+      <div class="tournament-form-card-heading">
+        <div>
+          <p class="tournament-form-kicker">EVENT DETAILS</p>
+          <h2 id="tournament-form-title">Tournament information</h2>
+        </div>
+        <span class="tournament-form-mark" aria-hidden="true">VE</span>
+      </div>
+
+      <form class="tournament-form" method="POST" enctype="multipart/form-data" action="">
+        {% csrf_token %}
+        <div class="tournament-form-grid">
+          <div class="tournament-field">
+            <label for="name">Tournament name</label>
+            <input id="name" name="name" type="text" maxlength="100"
+                   value="{{ form.name.value|default_if_none:'' }}" placeholder="e.g. Vyuh Clash Cup" required>
+          </div>
+
+          <div class="tournament-field">
+            <label for="townhall">Town Hall requirement</label>
+            <input id="townhall" name="townhall" type="text" maxlength="20"
+                   value="{{ form.townhall.value|default_if_none:'' }}" placeholder="e.g. TH 15+" required>
+          </div>
+
+          <div class="tournament-field">
+            <label for="format">Tournament format</label>
+            <select id="format" name="format" required>
+              <option value="" disabled {% if not form.format %}selected{% endif %}>Choose a format</option>
+              <option value="1v1" {% if form.format == '1v1' %}selected{% endif %}>1v1</option>
+              <option value="3v3" {% if form.format == '3v3' %}selected{% endif %}>3v3</option>
+              <option value="5v5" {% if form.format == '5v5' %}selected{% endif %}>5v5</option>
+              <option value="10v10" {% if form.format == '10v10' %}selected{% endif %}>10v10</option>
+              <option value="20v20" {% if form.format == '20v20' %}selected{% endif %}>20v20</option>
+            </select>
+          </div>
+
+          <div class="tournament-field">
+            <label for="status">Registration status</label>
+            <select id="status" name="status" required>
+              <option value="COMING SOON" {% if form.status == 'COMING SOON' or not form.status %}selected{% endif %}>Coming soon</option>
+              <option value="REGISTRATION OPEN" {% if form.status == 'REGISTRATION OPEN' %}selected{% endif %}>Registration open</option>
+              <option value="REGISTRATION CLOSED" {% if form.status == 'REGISTRATION CLOSED' %}selected{% endif %}>Registration closed</option>
+            </select>
+          </div>
+
+          <div class="tournament-field">
+            <label for="prizepool">Prize pool</label>
+            <div class="tournament-input-prefix">
+              <span aria-hidden="true">$</span>
+              <input id="prizepool" name="prizepool" type="number" min="0" step="0.01"
+                     value="{{ form.prizepool.value|default_if_none:'' }}" placeholder="0.00" required>
+            </div>
+          </div>
+
+          <div class="tournament-field">
+            <label for="regdate">Registration date</label>
+            <input id="regdate" name="regdate" type="text" maxlength="20"
+                   value="{{ form.regdate.value|default_if_none:'' }}" placeholder="e.g. 25 Nov 2026" required>
+          </div>
+
+          <div class="tournament-field tournament-field-wide">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5" placeholder="Share the event rules, schedule, and details players should know." required >{{ form.description.value|default_if_none:'' }}</textarea>
+            <small>Keep the event information clear and useful for players.</small>
+          </div>
+        </div>
+
+        <div class="tournament-form-actions">
+          <a class="tournament-cancel" href="{% url 'tour' %}">Cancel</a>
+          <button class="tournament-submit" type="submit">
+            {% if is_edit %}UPDATE TOURNAMENT{% else %}ADD TOURNAMENT{% endif %}
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+{% endblock %}

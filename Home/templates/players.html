@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Players | Vyuh Esports{% endblock %}
+
+{% block content %}
+
+<section class="players-page">
+    <div class="players-heading">
+        <p class="players-eyebrow">VYUH ESPORTS</p>
+        <h1>OUR <span>PLAYERS</span></h1>
+        <p>Meet the competitors representing the community.</p>
+        {% if request.user.is_authenticated and request.user.is_superuser %}
+        <a class="login-link players-add-button" href="{% url 'signup' %}">+ ADD PLAYER</a>
+        {% endif %}
+    </div>
+
+    <div class="players-grid">
+        {% for player in players %}
+        <article class="player-card">
+
+            <div class="player-card-top">
+                <span class="player-label">OFFICIAL PLAYER</span>
+                <span class="player-id">#{{ player.userid }}</span>
+            </div>
+
+            <div class="player-image-wrap">
+                {% if player.image %}
+                    <img class="player-image"
+                         src="{{ player.image.url }}"
+                         alt="{{ player.username }}">
+                {% else %}
+                    <div class="player-image-placeholder">VE</div>
+                {% endif %}
+            </div>
+
+            <div class="player-info">
+                <h2>{{ player.username }}</h2>
+                <p class="player-country">{{ player.country }}</p>
+
+                <div class="player-stats">
+                    <div>
+                        <span class="stat-label">TOWN HALL</span>
+                        <strong>TH {{ player.townhall }}</strong>
+                    </div>
+                    <div>
+                        <span class="stat-label">PLAYER ID</span>
+                        <strong>{{ player.userid }}</strong>
+                    </div>
+                </div>
+
+                {% if player.sign %}
+                <div class="player-signature">
+                    <span class="stat-label">SIGNATURE</span>
+                    <img src="{{ player.sign.url }}"
+                         alt="{{ player.username }} signature">
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="player-card-footer">
+                <span>VYUH</span>
+                <span>ESPORTS</span>
+            </div>
+            {% if request.user.is_authenticated and request.user.is_superuser %}
+                <a href="{% url 'Update' player.pk %}" class="login-link player-edit-button">
+                    EDIT PLAYER <span aria-hidden="true">↗</span>
+                </a>
+                <form method="POST" action="{% url 'Delete' player.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="login-link tournament-delete-button">
+                        DELETE TOURNAMENT
+                    </button>
+                </form>
+            {% endif %}
+        </article>
+        {% empty %}
+        <p class="no-players">No players registered yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

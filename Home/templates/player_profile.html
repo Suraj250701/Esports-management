@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Player Profile | Vyuh Esports{% endblock %}
+
+{% block content %}
+<main class="player-profile-page">
+  <div class="player-profile-wrap">
+    <header class="player-profile-heading">
+      <p class="player-profile-eyebrow">VYUH ESPORTS / PLAYER PORTAL</p>
+      <h1>MY <span>PROFILE</span></h1>
+      <p>Your registered player details and competition profile.</p>
+    </header>
+
+    <section class="player-profile-card" aria-label="Player profile details">
+      <div class="player-profile-identity">
+        {% if player.image %}
+          <img class="player-profile-image" src="{{ player.image.url }}" alt="{{ player.username }} profile photo">
+        {% else %}
+          <div class="player-profile-image player-profile-placeholder" aria-hidden="true">{{ player.username|first|upper }}</div>
+        {% endif %}
+        <div>
+          <p class="player-profile-kicker">PLAYER #{{ player.userid }}</p>
+          <h2>{{ player.username }}</h2>
+          <p class="player-profile-location">{{ player.country }}</p>
+        </div>
+      </div>
+
+      <dl class="player-profile-details">
+        <div><dt>Email address</dt><dd>{{ player.email }}</dd></div>
+        <div><dt>Age</dt><dd>{{ player.age }}</dd></div>
+        <div><dt>Country</dt><dd>{{ player.country }}</dd></div>
+        <div><dt>Contact number</dt><dd>{{ player.contact_number }}</dd></div>
+        <div><dt>Town Hall level</dt><dd>{{ player.townhall }}</dd></div>
+      </dl>
+
+      {% if player.sign %}
+        <div class="player-profile-signature">
+          <h3>PLAYER SIGNATURE</h3>
+          <img src="{{ player.sign.url }}" alt="{{ player.username }}'s signature">
+        </div>
+      {% endif %}
+
+      <a class="player-profile-logout" href="{% url 'logout' %}">SIGN OUT <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</main>
+{% endblock %}

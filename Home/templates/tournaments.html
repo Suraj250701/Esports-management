@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tournaments | Vyuh Esports{% endblock %}
+{% block content %}
+<style>
+  .tournaments-page { min-height: 70vh; padding: 68px 24px 86px; background: radial-gradient(ellipse at 50% 0, rgba(227,173,54,.14), transparent 42%), radial-gradient(ellipse at 50% 60%, #202329 0, #111317 76%); }
+  .tournaments-wrap { width: min(1120px, 100%); margin: 0 auto; }
+  .tournaments-heading { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+  .tournaments-heading .eyebrow { margin: 0 0 14px; color: #e3ad36; font-size: 11px; font-weight: 800; letter-spacing: 4px; }
+  .tournaments-heading h1 { margin: 0; color: #f4f4f4; font-size: clamp(32px, 5vw, 52px); font-weight: 900; letter-spacing: 1px; }
+  .tournaments-heading h1 span { color: #e3ad36; }
+  .tournaments-heading > p:last-child { margin: 15px auto 0; color: #aaa; font-size: 15px; line-height: 1.7; }
+  .tournament-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .tournament-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; background: linear-gradient(145deg, rgba(45,49,56,.9), rgba(24,27,32,.86)); border: 1px solid rgba(227,173,54,.28); box-shadow: 0 12px 30px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.045); transform-style: preserve-3d; transition: transform .18s ease-out, border-color .25s ease, box-shadow .25s ease; }
+  .tournament-card::before { position: absolute; z-index: 3; inset: 0; border-radius: inherit; background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,.09) 43%, rgba(227,173,54,.08) 49%, transparent 66%); background-position: -160% 0; background-size: 220% 100%; content: ''; opacity: 0; pointer-events: none; transition: opacity .25s ease, background-position .65s ease; }
+  .tournament-card:hover { z-index: 2; transform: perspective(900px) rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateY(-6px) scale(1.035); border-color: rgba(255,220,120,.78); box-shadow: 0 22px 42px rgba(0,0,0,.38), 0 0 26px rgba(227,173,54,.17); }
+  .tournament-card:hover::before { background-position: 160% 0; opacity: 1; }
+  .tournament-poster { position: relative; isolation: isolate; height: 245px; overflow: hidden; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; background: #18191d; }
+  .tournament-poster::before, .tournament-poster::after { position: absolute; z-index: -1; content: ''; }
+  .tournament-poster::before { inset: 0; opacity: .83; }
+  .poster-clanwar::before { background: linear-gradient(135deg, transparent 36%, rgba(229,63,55,.76) 36% 48%, transparent 48%), radial-gradient(ellipse at 80% 10%, #a84138, transparent 48%), linear-gradient(145deg,#171b25,#31202a 65%,#101114); }
+  .poster-clashcup::before { background: linear-gradient(35deg, transparent 35%, rgba(220,155,47,.78) 35% 47%, transparent 47%), radial-gradient(ellipse at 12% 0%, #788d58, transparent 48%), linear-gradient(150deg,#17231d,#3d3825 62%,#111513); }
+  .poster-champions::before { background: linear-gradient(145deg, transparent 38%, rgba(235,92,39,.76) 38% 50%, transparent 50%), radial-gradient(ellipse at 80% 0%, #b33c2a, transparent 44%), linear-gradient(150deg,#201723,#49262a 60%,#111114); }
+  .poster-mark { position: absolute; z-index: -1; right: -18px; bottom: -48px; color: rgba(255,255,255,.075); font-size: 220px; line-height: 1; font-weight: 1000; font-style: italic; }
+  .poster-topline, .poster-bottomline { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .poster-brand { color: #f7f1e5; font-size: 10px; font-weight: 900; letter-spacing: 2px; }
+  .poster-edition { padding: 6px 8px; border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+  .poster-title { max-width: 280px; color: white; font-size: clamp(26px, 3vw, 37px); line-height: .98; font-weight: 1000; letter-spacing: -.5px; text-shadow: 0 3px 16px rgba(0,0,0,.45); }
+  .poster-title span { display: block; margin-top: 7px; color: #ffdc78; font-size: .58em; letter-spacing: 3px; }
+  .poster-bottomline { color: rgba(255,255,255,.78); font-size: 16px; font-weight: 800; letter-spacing: 1.3px; }
+  .poster-bottomline strong { color: #ffdc78; }
+  .tournament-info { padding: 20px; background: rgba(25,28,33,.58); }
+  .tournament-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .game-name { color: #c4c4c4; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+  .status { padding: 6px 9px; border: 1px solid rgba(227,173,54,.45); color: #ffdc78; font-size: 9px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
+  .status.open { border-color: rgba(86,190,126,.45); color: #92e4ad; }
+  .tournament-info h2 { margin: 13px 0 6px; color: #f3f3f3; font-size: 19px; font-weight: 850; }
+  .tournament-info > p { min-height: 38px; margin: 0; color: #a5a5a5; font-size: 12px; line-height: 1.6; }
+  .tournament-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; padding: 14px 0; border-top: 1px solid #595959; border-bottom: 1px solid #595959; }
+  .tournament-stats div { display: flex; flex-direction: column; gap: 6px; }
+  .tournament-stats span { color: #888; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .tournament-stats strong { color: #f3f3f3; font-size: 13px; }
+  .tournament-stats .prize strong { color: #ffdc78; font-size: 18px; }
+  .tournament-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #e3ad36; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+  .tournament-action span { font-size: 18px; transition: transform .2s ease; }
+  .tournament-action:hover span { transform: translateX(4px); }
+  .tournament-note { margin: 30px 0 0; color: #858585; font-size: 11px; text-align: center; }
+  @media (max-width: 900px) { .tournament-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .tournaments-page { padding: 46px 16px 60px; } .tournament-grid { grid-template-columns: 1fr; max-width: 390px; margin: 0 auto; } .tournaments-heading { margin-bottom: 30px; } .tournament-poster { height: 235px; } }
+  @media (hover: none), (prefers-reduced-motion: reduce) { .tournament-card:hover { transform: none; box-shadow: none; } }
+  @media (prefers-reduced-motion: reduce) { .tournament-card, .tournament-action span { transition: none; } }
+</style>
+
+<main class="tournaments-page">
+  <div class="tournaments-wrap">
+    <header class="tournaments-heading">
+      <p class="eyebrow">THE NEXT MATCH STARTS HERE</p>
+      <h1>UPCOMING <span>TOURNAMENTS</span></h1>
+      <p>Build your village, rally your clan, and prove your strategy in the arena. New Clash of Clans events are added regularly.</p>
+      {% if request.user.is_authenticated and request.user.is_superuser %}
+      <a class="login-link players-add-button" href="{% url 'add_tour' %}">+ ADD TOURNAMENT</a>
+      {% endif %}
+    </header>
+
+    <section class="tournament-grid" aria-label="Tournament listings">
+
+      {% for tours in tour %}
+      <article class="tournament-card">
+        <div class="tournament-poster poster-champions" role="img" aria-label="Clash of Clans champions tournament poster">
+          <span class="poster-mark" aria-hidden="true">C</span>
+          <div class="poster-topline"><span class="poster-brand">VYUH ESPORTS</span><span class="poster-edition">VYUH TOURNAMENTS</span></div>
+          <div class="poster-title">{{ tours.name }}<span>CLASH OF CLANS</span></div>
+          <div class="poster-bottomline"><span>{{ tours.townhall }}</span><strong>{{ tours.format }}</strong></div>
+        </div>
+        <div class="tournament-info">
+          <div class="tournament-meta"><span class="game-name">Mobile · Clash of Clans</span><span class="status">{{ tours.status }}</span></div>
+          <h2>{{ tours.name }}</h2>
+          <p>{{ tours.description }}</p>
+          <div class="tournament-stats"><div class="prize"><span>Prize pool</span><strong>${{ tours.prizepool }}</strong></div><div><span>Registration</span><strong>{{ tours.regdate }}</strong></div></div>
+          <a class="tournament-action" href="https://discord.gg/X455axgA35">Join the community <span aria-hidden="true">→</span></a>
+          {% if request.user.is_authenticated and request.user.is_superuser %}
+          <a class="login-link tournament-edit-button" href="{% url 'tour_id' tours.pk %}">EDIT TOURNAMENT <span aria-hidden="true">↗</span></a>
+          <form method="POST" action="{% url 'del_tours' tours.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="login-link tournament-delete-button">
+                  DELETE TOURNAMENT
+              </button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+
+    </section>
+    <p class="tournament-note">Tournament details and prize pools are subject to change. Follow Vyuh Esports Discord for further announcements.</p>
+  </div>
+</main>
+{% endblock %}

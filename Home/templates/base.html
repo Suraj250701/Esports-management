@@ -1,0 +1,75 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %}</title>
+  {% tailwind_css %}
+  <link rel="stylesheet" href="{% static 'style.css' %}?v=9">
+  <link rel="icon" type="image/png" href="{% static 'assets/vyuh-esports-logo.png' %}">
+</head>
+<body class="m-0 bg-[#111317] font-[Segoe_UI,Arial,sans-serif] text-[#e7e7e7]">
+  <header class="site-header relative z-10 w-full border-b border-[rgba(227,173,54,0.32)] bg-[rgba(19,21,26,0.96)]">
+    <div class="site-header-inner mx-auto flex min-h-[88px] w-[min(1200px,calc(100%-48px))] items-center justify-between gap-8 max-[800px]:min-h-[76px] max-[800px]:w-[calc(100%-32px)]">
+      <a class="site-brand inline-flex shrink-0 items-center gap-3 no-underline" href="{% url 'home' %}" aria-label="Vyuh Esports home">
+        <img class="h-[54px] w-[54px] rounded-full object-contain [mix-blend-mode:screen] max-[800px]:h-12 max-[800px]:w-12" src="{% static 'assets/vyuh-esports-logo.png' %}" alt="Vyuh Esports logo">
+        <span class="whitespace-nowrap text-[15px] font-extrabold tracking-[2px] max-[800px]:text-[13px]">VYUH <strong class="text-[#e3ad36]">ESPORTS</strong></span>
+      </a>
+      <button class="menu-toggle hidden h-[42px] w-[42px] cursor-pointer border border-[rgba(227,173,54,0.32)] bg-transparent p-2 max-[800px]:block" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="my-1 block h-0.5 bg-[#e3ad36]"></span><span class="my-1 block h-0.5 bg-[#e3ad36]"></span><span class="my-1 block h-0.5 bg-[#e3ad36]"></span>
+      </button>
+      <nav class="site-nav flex items-center gap-[clamp(20px,3vw,42px)] max-[800px]:absolute max-[800px]:left-0 max-[800px]:top-full max-[800px]:hidden max-[800px]:w-full max-[800px]:flex-col max-[800px]:items-stretch max-[800px]:gap-0 max-[800px]:border-b max-[800px]:border-[rgba(227,173,54,0.32)] max-[800px]:bg-[#303030] max-[800px]:px-4 max-[800px]:py-3" id="primary-navigation" aria-label="Main navigation">
+        <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'home' %}">Home</a>
+        <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'about' %}">About</a>
+        <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'players' %}">Players</a>
+        <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'tour' %}">Tournament</a>
+        {% if request.user.is_authenticated and request.user.is_superuser %}
+          {% if request.resolver_match.url_name != 'admin_panel' %}<a href="{% url 'admin_panel' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN PANEL ↗</a>{% endif %}
+          <a href="{% url 'logout' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT ↗</a>
+        {% elif request.session.player_id %}
+          <a href="{% url 'player_profile' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">MY PROFILE</a>
+          <a href="{% url 'logout' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT</a>
+        {% else %}<a href="{% url 'login' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN LOGIN ↗</a>{% endif %}
+      </nav>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+  <footer class="border-t border-[rgba(227,173,54,0.32)] bg-[rgba(19,21,26,0.96)]">
+    <div class="mx-auto grid w-[min(1200px,calc(100%-48px))] grid-cols-[1.5fr_.8fr_.8fr_1.2fr] gap-10 py-12 max-[800px]:w-[calc(100%-32px)] max-[800px]:grid-cols-2 max-[800px]:gap-x-6 max-[800px]:gap-y-8 max-[500px]:grid-cols-1">
+      <div><a class="inline-flex items-center gap-3 text-[#e7e7e7] no-underline" href="{% url 'home' %}"><img class="h-[62px] w-[62px] object-contain" src="{% static 'assets/vyuh-esports-logo.png' %}" alt=""><span class="text-[15px] font-extrabold tracking-[2px]">VYUH <strong class="text-[#e3ad36]">ESPORTS</strong></span></a><p class="mt-4 max-w-[250px] text-[13px] leading-6 text-[#a5a5a5]">Driving eSports To New Heights</p></div>
+      <div class="flex flex-col items-start gap-3"><h2 class="mb-2 text-[11px] font-extrabold tracking-[2px] text-[#e3ad36]">EXPLORE</h2><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="{% url 'home' %}">Home</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="{% url 'about' %}">About</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="{% url 'players' %}">Players</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="{% url 'tour' %}">Tournament</a></div>
+      <div class="flex flex-col items-start gap-3"><h2 class="mb-2 text-[11px] font-extrabold tracking-[2px] text-[#e3ad36]">COMMUNITY</h2><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="https://discord.gg/X455axgA35" target="_blank" rel="noreferrer">Discord ↗</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="https://www.instagram.com/vyuhesports/" target="_blank" rel="noreferrer">Instagram ↗</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="https://www.youtube.com/@VyuhEsports" target="_blank" rel="noreferrer">YouTube ↗</a></div>
+      <div class="flex flex-col items-start gap-3"><h2 class="mb-2 text-[11px] font-extrabold tracking-[2px] text-[#e3ad36]">READY TO PLAY?</h2><p class="text-[13px] leading-6 text-[#a5a5a5]">Enter the arena and follow the competition.</p><a class="mt-3 inline-flex min-h-10 items-center gap-3 border border-[#e3ad36] px-4 text-xs font-extrabold tracking-[1px] text-[#ffdc78] hover:bg-[#e3ad36] hover:text-[#383838]" href="{% url 'player_login' %}">PLAYER LOGIN ↗</a></div>
+    </div>
+    <div class="mx-auto flex min-h-[58px] w-[min(1200px,calc(100%-48px))] items-center justify-between gap-4 border-t border-white/10 text-[10px] tracking-[1px] text-[#858585] max-[800px]:w-[calc(100%-32px)] max-[800px]:flex-wrap max-[800px]:py-4"><span>Â© <span id="current-year">2026</span> VYUH ESPORTS. ALL RIGHTS RESERVED.</span><span class="text-[#bda05f]">PLAY SMART. STAND TOGETHER.</span></div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector('[aria-controls="primary-navigation"]');
+    const navigation = document.getElementById('primary-navigation');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('!flex');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navigation.classList.remove('!flex'); menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.player-card, .tournament-card, .admin-action, .player-profile-card, .signup-card, .login-card, .tournament-form-card').forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+          const bounds = card.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+          const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+          const rotateY = (x - 0.5) * 16;
+          const rotateX = (0.5 - y) * 16;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.035)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.removeProperty('transform');
+        });
+      });
+    }
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

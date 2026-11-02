@@ -1,0 +1,109 @@
+
+{% load static tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=9">
+
+    <title>Admin Login | Vyuh Esports</title>
+    <link rel="icon" type="image/png" href="{% static 'assets/vyuh-esports-logo.png' %}">
+</head>
+
+<body class="login-body">
+
+    <main class="login-page">
+
+        <section class="login-card">
+            
+            <div class="login-heading">
+                <p class="login-eyebrow">VYUH ESPORTS / CONTROL PANEL</p>
+                <h1>ADMIN <span>LOGIN</span></h1>
+                <p class="login-subtitle">
+                    Sign in with your administrator credentials
+                    to access the registration panel.
+                </p>
+            </div>
+
+            <div class="login-divider">
+                <span></span>
+                <span class="login-divider-mark">VE</span>
+                <span></span>
+            </div>
+
+            {% if messages %}
+                <div class="login-messages">
+                    {% for message in messages %}
+                        <p class="login-message">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+
+                <div class="login-form-group">
+                    <label for="username">USERNAME</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="login-form-group">
+                    <label for="password">PASSWORD</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-submit">
+                    <span>AUTHENTICATE</span>
+                    <span class="login-submit-arrow">→</span>
+                </button>
+            </form>
+
+            <div class="login-security">
+                <span class="security-indicator"></span>
+                RESTRICTED ACCESS · AUTHORIZED ADMINS ONLY
+            </div>
+
+            <a href="/" class="login-back-link">← BACK TO WEBSITE</a>
+
+        </section>
+
+        <p class="login-footer-note">
+            VYUH ESPORTS <span>©</span> ADMINISTRATION PORTAL
+        </p>
+
+    </main>
+
+    <script>
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('.login-card').forEach((card) => {
+                card.addEventListener('pointermove', (event) => {
+                    const bounds = card.getBoundingClientRect();
+                    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+                    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+                    card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 12}deg) translateY(-4px) scale(1.015)`;
+                });
+                card.addEventListener('pointerleave', () => card.style.removeProperty('transform'));
+            });
+        }
+    </script>
+</body>
+</html>
