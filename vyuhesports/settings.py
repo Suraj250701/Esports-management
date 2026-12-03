@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -42,6 +43,7 @@ INSTALLED_APPS = [
     'Signup',
     'rest_framework',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
     'tailwind',
     'theme',
 ]
@@ -145,3 +147,17 @@ MAILERS = {
 # settings.py
 KAFKA_BOOTSTRAP_SERVERS = 'localhost:9092'
 KAFKA_MAIN_TOPIC = 'user-activity-topic'
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=10),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+}
+
+# Website assistant (Home/assistant.py).
+# Set ANTHROPIC_API_KEY in the environment to enable model-written answers;
+# without it the assistant falls back to grounded answers from the site data.
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+ASSISTANT_MODEL = os.environ.get("ASSISTANT_MODEL", "claude-sonnet-5-5")
+ASSISTANT_TIMEOUT = 20

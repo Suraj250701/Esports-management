@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{% endblock %}</title>
   {% tailwind_css %}
-  <link rel="stylesheet" href="{% static 'style.css' %}?v=9">
+  <link rel="stylesheet" href="{% static 'style.css' %}?v=10">
   <link rel="icon" type="image/png" href="{% static 'assets/vyuh-esports-logo.png' %}">
 </head>
 <body class="m-0 bg-[#111317] font-[Segoe_UI,Arial,sans-serif] text-[#e7e7e7]">
@@ -25,9 +25,13 @@
         <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'players' %}">Players</a>
         <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'tour' %}">Tournament</a>
         {% if request.user.is_authenticated and request.user.is_superuser %}
-          {% if request.resolver_match.url_name != 'admin_panel' %}<a href="{% url 'admin_panel' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN PANEL ↗</a>{% endif %}
-          <a href="{% url 'logout' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT ↗</a>
-        {% elif request.session.player_id %}
+    {% if request.resolver_match.url_name != 'admin_panel' %}
+        <a href="{% url 'admin_panel' %}" class="site-nav-action">ADMIN PANEL ↗</a>
+    {% endif %}
+
+    <a href="{% url 'logout' %}" class="site-nav-action">LOGOUT ↗</a>
+
+{% elif request.session.player_id %}
           <a href="{% url 'player_profile' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">MY PROFILE</a>
           <a href="{% url 'logout' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT</a>
         {% else %}<a href="{% url 'login' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN LOGIN ↗</a>{% endif %}
@@ -42,8 +46,72 @@
       <div class="flex flex-col items-start gap-3"><h2 class="mb-2 text-[11px] font-extrabold tracking-[2px] text-[#e3ad36]">COMMUNITY</h2><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="https://discord.gg/X455axgA35" target="_blank" rel="noreferrer">Discord ↗</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="https://www.instagram.com/vyuhesports/" target="_blank" rel="noreferrer">Instagram ↗</a><a class="text-[13px] text-[#bdbdbd] hover:text-[#ffdc78]" href="https://www.youtube.com/@VyuhEsports" target="_blank" rel="noreferrer">YouTube ↗</a></div>
       <div class="flex flex-col items-start gap-3"><h2 class="mb-2 text-[11px] font-extrabold tracking-[2px] text-[#e3ad36]">READY TO PLAY?</h2><p class="text-[13px] leading-6 text-[#a5a5a5]">Enter the arena and follow the competition.</p><a class="mt-3 inline-flex min-h-10 items-center gap-3 border border-[#e3ad36] px-4 text-xs font-extrabold tracking-[1px] text-[#ffdc78] hover:bg-[#e3ad36] hover:text-[#383838]" href="{% url 'player_login' %}">PLAYER LOGIN ↗</a></div>
     </div>
-    <div class="mx-auto flex min-h-[58px] w-[min(1200px,calc(100%-48px))] items-center justify-between gap-4 border-t border-white/10 text-[10px] tracking-[1px] text-[#858585] max-[800px]:w-[calc(100%-32px)] max-[800px]:flex-wrap max-[800px]:py-4"><span>Â© <span id="current-year">2026</span> VYUH ESPORTS. ALL RIGHTS RESERVED.</span><span class="text-[#bda05f]">PLAY SMART. STAND TOGETHER.</span></div>
+    <div class="mx-auto flex min-h-[58px] w-[min(1200px,calc(100%-48px))] items-center justify-between gap-4 border-t border-white/10 text-[10px] tracking-[1px] text-[#858585] max-[800px]:w-[calc(100%-32px)] max-[800px]:flex-wrap max-[800px]:py-4"><span>© <span id="current-year">2026</span> VYUH ESPORTS. ALL RIGHTS RESERVED.</span><span class="text-[#bda05f]">PLAY SMART. STAND TOGETHER.</span></div>
   </footer>
+
+  <!-- Vyuh Esports floating AI assistant -->
+  <div class="ve-floating-tools" aria-label="Website assistance">
+    <section class="ve-widget-panel ve-support-panel" id="ve-support-panel" aria-labelledby="ve-support-title" aria-hidden="true">
+      <header class="ve-widget-header">
+        <div>
+          <span class="ve-widget-kicker">VYUH ESPORTS</span>
+          <h2 id="ve-support-title">Chat with us</h2>
+        </div>
+        <button class="ve-widget-close" type="button" data-ve-close aria-label="Close support panel">×</button>
+      </header>
+      <div class="ve-support-content">
+        <div class="ve-support-mark" aria-hidden="true">V</div>
+        <h3>Need help from our team?</h3>
+        <p>Reach the Vyuh Esports community team on our Discord server.</p>
+        <a class="ve-support-link" href="https://discord.gg/X455axgA35" target="_blank" rel="noopener noreferrer">
+          Open Discord <span aria-hidden="true">↗</span>
+        </a>
+        <p class="ve-support-note">For tournament or player-related queries, include the relevant team or player details.</p>
+      </div>
+    </section>
+
+    <section class="ve-widget-panel ve-bot-panel" id="ve-bot-panel" aria-labelledby="ve-bot-title" aria-hidden="true">
+      <header class="ve-widget-header">
+        <div class="ve-bot-brand">
+          <span class="ve-bot-avatar" aria-hidden="true">V</span>
+          <div>
+            <span class="ve-widget-kicker">VYUH ESPORTS</span>
+            <h2 id="ve-bot-title">AI Assistant</h2>
+            <span class="ve-bot-status"><i></i> Online</span>
+          </div>
+        </div>
+        <button class="ve-widget-close" type="button" data-ve-close aria-label="Close AI assistant">×</button>
+      </header>
+      <div class="ve-chat-messages" id="ve-chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="ve-chat-message ve-chat-message-bot">
+          <span class="ve-message-label">VYUH AI</span>
+          <p>Welcome to Vyuh Esports. Ask me about tournaments, rules, registrations, or the community.</p>
+        </div>
+      </div>
+      <form class="ve-chat-form" id="ve-chat-form">
+        {% csrf_token %}
+        <label class="ve-sr-only" for="ve-chat-input">Your question</label>
+        <input id="ve-chat-input" name="message" type="text" maxlength="1000" autocomplete="off" placeholder="Ask about Vyuh Esports..." required>
+        <button type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 8-9"/></svg>
+        </button>
+      </form>
+      <p class="ve-chat-disclaimer">Answers come from Vyuh Esports site data and may be incomplete. For anything important, ask on Discord.</p>
+    </section>
+
+    <div class="ve-floating-buttons">
+      <button class="ve-float-button ve-support-trigger" type="button" data-ve-toggle="ve-support-panel" aria-controls="ve-support-panel" aria-expanded="false" aria-label="Chat with us">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/></svg>
+        <span>Chat with us</span>
+      </button>
+      <button class="ve-float-button ve-bot-trigger" type="button" data-ve-toggle="ve-bot-panel" aria-controls="ve-bot-panel" aria-expanded="false" aria-label="Open Vyuh AI assistant">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6M2 12h2m16 0h2"/></svg>
+        <span>Ask Vyuh AI</span>
+      </button>
+    </div>
+  </div>
+  <!-- End floating assistance widgets -->
+
   <script>
     const menuToggle = document.querySelector('[aria-controls="primary-navigation"]');
     const navigation = document.getElementById('primary-navigation');
@@ -70,6 +138,114 @@
       });
     }
     document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Floating Vyuh Esports assistant and support widgets.
+    const vePanels = document.querySelectorAll('.ve-widget-panel');
+    const veToggleButtons = document.querySelectorAll('[data-ve-toggle]');
+
+    function veClosePanels() {
+      vePanels.forEach((panel) => {
+        panel.classList.remove('is-open');
+        panel.setAttribute('aria-hidden', 'true');
+      });
+      veToggleButtons.forEach((button) => button.setAttribute('aria-expanded', 'false'));
+    }
+
+    veToggleButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.dataset.veToggle);
+        const shouldOpen = !panel.classList.contains('is-open');
+        veClosePanels();
+        if (shouldOpen) {
+          panel.classList.add('is-open');
+          panel.setAttribute('aria-hidden', 'false');
+          button.setAttribute('aria-expanded', 'true');
+          if (panel.id === 've-bot-panel') {
+            document.getElementById('ve-chat-input').focus();
+          }
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-ve-close]').forEach((button) => {
+      button.addEventListener('click', veClosePanels);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') veClosePanels();
+    });
+
+    // Chat UI -> POST /assistant/chat/ (see Home/assistant.py).
+    const veChatForm = document.getElementById('ve-chat-form');
+    const veChatInput = document.getElementById('ve-chat-input');
+    const veChatMessages = document.getElementById('ve-chat-messages');
+    const veHistory = [];          // [{role, content}] sent so the bot has context
+    const VE_MAX_HISTORY = 12;
+
+    function veAddMessage(text, sender) {
+      const message = document.createElement('div');
+      message.className = `ve-chat-message ${sender === 'user' ? 've-chat-message-user' : 've-chat-message-bot'}`;
+      const label = document.createElement('span');
+      label.className = 've-message-label';
+      label.textContent = sender === 'user' ? 'YOU' : 'VYUH AI';
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      message.append(label, paragraph);
+      veChatMessages.appendChild(message);
+      veChatMessages.scrollTop = veChatMessages.scrollHeight;
+      return message;
+    }
+
+    function veGetCookie(name) {
+      const cookies = document.cookie ? document.cookie.split(';') : [];
+      for (const cookie of cookies) {
+        const item = cookie.trim();
+        if (item.startsWith(name + '=')) return decodeURIComponent(item.slice(name.length + 1));
+      }
+      return '';
+    }
+
+    function veCsrfToken() {
+      const field = veChatForm.querySelector('input[name="csrfmiddlewaretoken"]');
+      return veGetCookie('csrftoken') || (field ? field.value : '');
+    }
+
+    veChatForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const question = veChatInput.value.trim();
+      if (!question || veChatInput.disabled) return;
+
+      veAddMessage(question, 'user');
+      veChatInput.value = '';
+      veChatInput.disabled = true;
+      const waiting = veAddMessage('Thinking...', 'bot');
+      let reply = '';
+
+      try {
+        const response = await fetch("{% url 'assistant_chat' %}", {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': veCsrfToken()
+          },
+          body: JSON.stringify({ message: question, history: veHistory.slice(-VE_MAX_HISTORY) })
+        });
+
+        let data = {};
+        try { data = await response.json(); } catch (_) { /* non-JSON error page */ }
+        if (!response.ok) throw new Error(data.error || 'The assistant could not process your message.');
+        reply = data.answer || 'I could not generate a response.';
+        veHistory.push({ role: 'user', content: question }, { role: 'assistant', content: reply });
+        waiting.querySelector('p').textContent = reply;
+      } catch (error) {
+        waiting.querySelector('p').textContent = error.message || 'Unable to connect. Please try again.';
+      } finally {
+        veChatInput.disabled = false;
+        veChatInput.focus();
+        veChatMessages.scrollTop = veChatMessages.scrollHeight;
+      }
+    });
   </script>
 </body>
 </html>
