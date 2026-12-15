@@ -57,7 +57,7 @@
       <p class="eyebrow">THE NEXT MATCH STARTS HERE</p>
       <h1>UPCOMING <span>TOURNAMENTS</span></h1>
       <p>Build your village, rally your clan, and prove your strategy in the arena. New Clash of Clans events are added regularly.</p>
-      {% if request.user.is_authenticated and request.user.is_superuser %}
+      {% if jwt_admin %}
       <a class="login-link players-add-button" href="{% url 'add_tour' %}">+ ADD TOURNAMENT</a>
       {% endif %}
     </header>
@@ -78,9 +78,11 @@
           <p>{{ tours.description }}</p>
           <div class="tournament-stats"><div class="prize"><span>Prize pool</span><strong>${{ tours.prizepool }}</strong></div><div><span>Registration</span><strong>{{ tours.regdate }}</strong></div></div>
           <a class="tournament-action" href="https://discord.gg/X455axgA35">Join the community <span aria-hidden="true">→</span></a>
-          {% if request.user.is_authenticated and request.user.is_superuser %}
+          {% if jwt_admin %}
           <a class="login-link tournament-edit-button" href="{% url 'tour_id' tours.pk %}">EDIT TOURNAMENT <span aria-hidden="true">↗</span></a>
-          <form method="POST" action="{% url 'del_tours' tours.pk %}">
+          <form method="post"
+                action="{% url 'del_tours' tours.pk %}"
+                onsubmit="return confirm('Delete tournament {{ tours.name|escapejs }}? This cannot be undone.');">
               {% csrf_token %}
               <button type="submit" class="login-link tournament-delete-button">
                   DELETE TOURNAMENT

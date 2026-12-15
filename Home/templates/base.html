@@ -24,17 +24,24 @@
         <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'about' %}">About</a>
         <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'players' %}">Players</a>
         <a class="site-nav-link py-2 text-[13px] font-semibold uppercase tracking-[.8px] text-[#d0d0d0] no-underline hover:text-[#ffdc78] max-[800px]:px-2 max-[800px]:py-3" href="{% url 'tour' %}">Tournament</a>
-        {% if request.user.is_authenticated and request.user.is_superuser %}
-    {% if request.resolver_match.url_name != 'admin_panel' %}
-        <a href="{% url 'admin_panel' %}" class="site-nav-action">ADMIN PANEL ↗</a>
-    {% endif %}
 
-    <a href="{% url 'logout' %}" class="site-nav-action">LOGOUT ↗</a>
+        {% if jwt_admin %}
+          <a href="{% url 'admin_panel' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN PANEL ↗</a>
+          <form method="post" action="{% url 'logout' %}" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="site-nav-action inline-flex min-h-[42px] cursor-pointer items-center border border-[#e3ad36] bg-transparent px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT ↗</button>
+          </form>
 
-{% elif request.session.player_id %}
+        {% elif request.session.player_id %}
           <a href="{% url 'player_profile' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">MY PROFILE</a>
-          <a href="{% url 'logout' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT</a>
-        {% else %}<a href="{% url 'login' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN LOGIN ↗</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="site-nav-action inline-flex min-h-[42px] cursor-pointer items-center border border-[#e3ad36] bg-transparent px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] hover:bg-[#e3ad36] hover:text-[#383838]">LOGOUT</button>
+          </form>
+
+        {% else %}
+          <a href="{% url 'admin_panel' %}" class="site-nav-action inline-flex min-h-[42px] items-center border border-[#e3ad36] px-[18px] text-xs font-extrabold tracking-[1px] text-[#ffdc78] no-underline hover:bg-[#e3ad36] hover:text-[#383838]">ADMIN LOGIN ↗</a>
+        {% endif %}
       </nav>
     </div>
   </header>

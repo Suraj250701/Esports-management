@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load static %}
 
@@ -11,7 +10,7 @@
         <p class="players-eyebrow">VYUH ESPORTS</p>
         <h1>OUR <span>PLAYERS</span></h1>
         <p>Meet the competitors representing the community.</p>
-        {% if request.user.is_authenticated and request.user.is_superuser %}
+        {% if jwt_admin %}
         <a class="login-link players-add-button" href="{% url 'signup' %}">+ ADD PLAYER</a>
         {% endif %}
     </div>
@@ -50,27 +49,30 @@
                     </div>
                 </div>
 
-                {% if player.sign %}
+                <!-- {% if player.sign %}
                 <div class="player-signature">
                     <span class="stat-label">SIGNATURE</span>
                     <img src="{{ player.sign.url }}"
                          alt="{{ player.username }} signature">
                 </div>
-                {% endif %}
+                {% endif %} -->
             </div>
 
             <div class="player-card-footer">
                 <span>VYUH</span>
                 <span>ESPORTS</span>
             </div>
-            {% if request.user.is_authenticated and request.user.is_superuser %}
-                <a href="{% url 'Update' player.pk %}" class="login-link player-edit-button">
+
+            {% if jwt_admin %}
+                <a href="{% url 'reg_edit' player.pk %}" class="login-link player-edit-button">
                     EDIT PLAYER <span aria-hidden="true">↗</span>
                 </a>
-                <form method="POST" action="{% url 'Delete' player.pk %}">
+                <form method="post"
+                      action="{% url 'reg_delete' player.pk %}"
+                      onsubmit="return confirm('Delete player {{ player.username|escapejs }}? This cannot be undone.');">
                     {% csrf_token %}
                     <button type="submit" class="login-link tournament-delete-button">
-                        DELETE TOURNAMENT
+                        DELETE PLAYER
                     </button>
                 </form>
             {% endif %}
