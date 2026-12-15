@@ -78,7 +78,7 @@ vyuhesports/
 Requires **Python 3.12 or newer**.
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Suraj250701/Esports-management.git
 cd vyuhesports
 
 python -m venv .venv
